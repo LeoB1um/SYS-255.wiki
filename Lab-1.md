@@ -146,4 +146,10 @@ once you get into the firewall you will be bombarded by a bunch of screens but b
 
 It takes a minute to finish up everything so don't be worried if the last step takes a while
 
-### Troubleshooting
+# Troubleshooting
+
+I had a serious problem when setting up the firewall. In the assignment you are supposed to use three different IP addresses when setting up the firewall. I had some serious confusion (at least a half hour of head scratching) since I wasn't sure where to put all the different IPs (10.0.5.2, .17.2, and .17.1xx). I eventually found that I was supposed to use both of the .17 addresses in the configuration for the WAN network and the .5.2 for the LAN network. I got confused because it was stated that I interpreted the instructions as that I needed to use the .17.2 address for both WAN IP sections in the setup for the FW, and the .17.100 for my LAN. However, this doesn't work since they are on the same subnet. This took me way too long to figure out. It also was somewhat confusing when I decided to swap in the .5.2 IP for the LAN and was able to configure the FW from a browser in the wks01 VM but had no internet connection. 
+
+SO for future refrence, the first IP in the WAN config is the one given in the spreadsheet(.17.1xx), the second is the Upstream Gateway(.17.2), and the LAN ip is the .5.2.
+
+happy configuring :D
