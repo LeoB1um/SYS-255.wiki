@@ -1,4 +1,4 @@
-This lab is my journal entry of what I did to set up the first VM on Vcenter, wks01
+This is my journal entry of what I did to set up the first VM on Vcenter(for our first lab this semester)
 ***
 Starting off we need to go to our firewall and do some initial config so we can connect all our VMs to the internet.
 
