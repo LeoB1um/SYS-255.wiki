@@ -23,4 +23,6 @@ After the restart use `CMD` or `PowerShell` to check accounts and internet conne
 Go to your server manager then do `Manage` > `Add role and Features`. Leave everything as default until you get to **Server Roles**. Once here find ADDS(2nd from the top). Make sure to include all the add-ons if you don't have them already. Continue leaving everything on default and install. This will take some time.
 
 ~~~
-*WIP*
+WIP
+~~~
+
