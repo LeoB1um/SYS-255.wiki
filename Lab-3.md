@@ -93,7 +93,7 @@ nmap allows you to see all the devices on your network. It will also show open p
 
 This allows you to search a specified directory for a specific string of text and will then print any entries it finds as an output. You can dump the output into a .txt file if you need it for something later, like the analysis of a hardware dump.
 
-# Things to remember when configuring
+# Things to remember when configuring(troubleshooting)
 - during the set up of your network, make sure to set a subnet mask. In my version of Linux, I had to do it through CIDR notation rather than a subnet mask. 
 - Make sure your network is actually enabled since even if every thing is correct, you will not have an IP address.
 - Remeber to put the box on the correct ethernet connection as we are configuring it for a specific network. If it's not on the correct network, nothing will function.
