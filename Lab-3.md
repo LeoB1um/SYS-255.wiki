@@ -36,11 +36,12 @@ This command allows you to create/change a password for an account(given you hav
 Allows the modification of a users permissions. If your on CentOS, you can make a user a root user by using the command `usermod -aG wheel <username>`.
 
 `pwd`
+
 Prints your current directory.
 
 `cd`
 
-Allows you to change your directory. By adding a tilde (`~`) to this command you will be immediately be sent to the home directory.
+Allows you to change your directory. By adding a tilde (`~`) to this command you will be immediately be sent to the root directory.
 
 `ls`
 
