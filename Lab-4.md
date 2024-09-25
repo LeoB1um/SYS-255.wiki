@@ -8,15 +8,24 @@ DHCP or Dynamic Host Configuration Protocol is a way to lease out IP addresses t
 ### Basic procedures 
 This lab assumes that you have a fully setup Rocky Linux 8 system which should have been configured in [[Lab 3]]. To start install the DHCP-server package on your system. Then find the configuration file that has been added to your system(further detail in the commands section). Configure your DHCP system. If it is confusing there is a very helpful configuration help file that has a bunch of examples of how things can be done. This can be found in the config file itself. Once configured, enable the DHCP Daemon and add DHCP to your firewall as a permanent service to make sure that DHCP will run on boot. Then, reload your firewall. Once this is done you can now move to the machines you want to be on DHCP and ensure that they are given an IP (I.E. if they were statically set, you can change them to a dynamic IP).
 
+### Things related to DHCP
+
+`DHCP relay`
+
+A DHCP relay is a 
+`dynamic DNS`
+
+`bootp`
+
 # Commands 
 All of the commands here **REQUIRE** root access. Some of the commands may be structured differently for different Linux Distros. This server was setup on Rocky Linux 8. 
 
 `sudo dnf -y install dhcp-server`
-- `sudo` or `superuser do` is your one way trip to running root level commands. You can technically avoid having to run sudo before every command by doing the command `sudo su` or `sudo -i` beforehand. Check [[Lab 3]] for more information 
+- `sudo` or `superuser do` is your one way trip to running root level commands. You can technically avoid having to run sudo before every command by doing the command `sudo su` or `sudo -i` beforehand. Check [[Lab 3]] for more information.
 - `dnf` is your package manager. Its job is to handle installations. It is also the next generation of `yum`.
 - the `-y` in this command will automatically say yes to any yes/no questions that may appear during the installation.
-- `install` is the task you want `dnf` to perform
-- `dhcp-server` is the package you are installing
+- `install` is the task you want `dnf` to perform.
+- `dhcp-server` is the package you are installing.
 
 `vi /etc/dhcp/dhcpd.conf`
 - `vi` is the prefix used to open the **vim** file editor in Rocky Linux 8. You can also use `nano`, another text editor, but I experienced some visual bugs with it.
@@ -24,7 +33,7 @@ All of the commands here **REQUIRE** root access. Some of the commands may be st
 
 `sudo systemctl ...`
  - `systemctl` is the command used to manage and moniter system services.
- - By adding `start dhcpd` to the end of this command you can start the DHCP Daemon. A Daemon is a background process that doesn't interact with the user
+ - By adding `start dhcpd` to the end of this command you can start the DHCP Daemon. A Daemon is a background process that doesn't interact with the user.
 -  By adding `status dhcpd` you can see the current operational status of your DHCP Daemon.
 - By adding `enable dhcpd` allows you to actually use the process to do things, in this case, manage DHCP on our LAN.
 - These commands are not exclusive to `dhcpd`. This is simply one Daemon. These commands will do the same thing with any other Daemon you may have installed on your system.
@@ -34,6 +43,10 @@ All of the commands here **REQUIRE** root access. Some of the commands may be st
 - By adding `--list-all` you will be able to see all the different services that are currently on your Firewall. It is helpful when making sure that you have correctly added a service to your firewall.
 - By adding `--add-service=<service>` you can add any service to your firewall, like DHCP. You can also add `--permanent` to ensure that the service you added persists through restarts of your system.
 - By adding `--reload` you allow any previously added services to be registered by the firewall.
+
+`cat /var/lib/dhcpd/dhcpd.leases`
+- `cat` just prints text from files directly to your command line. 
+- `/var/lib/dhcpd/dhcpd.leases` is the file-path for your dhcp lease logs.
 
 # Troubleshooting 
 My first issue was human error. I was under the assumption that I was on CentOS 7, which predecessor to Rocky Linux. This lab was originally done on CentOS and was what I remembered from the breakdown of the lab. I also managed to forget to read the first explanation which told me that I was running Rocky Linux 8.6. The reason why this is important is because some of the command syntax is different in Rocky. The first being the installation for the DHCP package. In CentOS it slightly more straight forward with the whole command being `sudo yum install dhcp`. I did manage to somehow accidentally install the correct DHCP package before realizing I was on Rocky. Point being, always closely read your instructions.
