@@ -1,1 +1,6 @@
-a
+### Securing SSH on Rocky Linux 8 
+
+Using SSH to remote into your Linux system is a great way to centralize all the things you need to onto one system, meaning you don't have to have multiple keyboards to handle each system. However, by default you are able to log straight into the root of your system with SSH. This is a huge security issue because if your root password gets leaked, that system will be immediately compromised. So lets change that. 
+
+
+Once you are in your Linux system via SSH or some other method, you want to find the config file for your SSH Daemon. Its file path is `/etc/ssh/sshd_config`. Using a text editor, open this file and find the line that contains `#PermitRootLogin yes`. Change the `yes` to `no` and uncomment the file if not already done so. Save your work and reload the SSH file by running the command `systemctl restart sshd`. This will restart your SSH Daemon. Now you should not be able to SSH into your system via the root account. Unless other filters are added, any other accounts registered to your system will still be able to log into they system. If they have root access then they will also be able to elevate permissions once you are logged in. 
