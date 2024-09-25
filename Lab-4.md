@@ -12,10 +12,15 @@ This lab assumes that you have a fully setup Rocky Linux 8 system which should h
 
 `DHCP relay`
 
-A DHCP relay is a 
+A DHCP relay is a device that extends the reach of a DHCP server. It does this by forwarding any DHCP packets that it receives on its subnet to the DHCP server on the network. This removes the need to have the DHCP server directly connected at layer 2 to every subnet on your network. This works because a Router can act as a DHCP relay.
+
 `dynamic DNS`
 
+Dynamic DNS is a system that automatically updates IP addresses associated with domain names in real time. This is great in tandem with DHCP because it means that anything on your network can have a DHCP IP since the back-end will always ensure that if someone enters a domain that it will resolve to the correct address.
+
 `bootp`
+
+Bootp or Bootstrap Protocol is the predecessor to DHCP. It was the original method of assigning IP address over a network connection. However it can only assign Static IPv4 address. DHCP improves on this by using Lease times to determine if an IP can be reassigned and it can do IPv6 which will hopefully be adopted sometime in the future.
 
 # Commands 
 All of the commands here **REQUIRE** root access. Some of the commands may be structured differently for different Linux Distros. This server was setup on Rocky Linux 8. 
