@@ -10,3 +10,6 @@ __________________________________
  |Windows Desktop | champuser | ```Ch@mpl@1n!22```|
  |Windows server | `<unset>` | `<also unset>`|
 WS ^^^ doesnt have defaults I set them :D
+
+
+![SYS255 assessment](https://github.com/user-attachments/assets/24586d20-0186-42fb-be1b-e650d40ee0a2)
