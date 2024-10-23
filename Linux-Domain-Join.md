@@ -1,4 +1,4 @@
-### Troubleshooting 
+# Troubleshooting 
 When running my realm join command I had a Kerberos authentication issue that I could not figure out. 
 
 I first checked my date and time settings to see if my Linux system and my Active Directory were in different timezone. I spent far too long because I saw that Linux was in UTC-4 and AD was in UTC-5. However this did end up being correct because Linux was reading in EDT while AD was reading in EST with an automatic adjustment for Daylight savings time.
