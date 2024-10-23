@@ -1,3 +1,5 @@
+# The Howto
+WIP
 # Troubleshooting 
 When running my realm join command I had a Kerberos authentication issue that I could not figure out. 
 
