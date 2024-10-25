@@ -46,8 +46,9 @@ All of the commands here **REQUIRE** root access. Some of the commands may be st
 `sudo firewall-cmd ..`
 - `firewall-cmd` is a command that allows you to manage the Firewall Daemon directly. This Daemon is what allows processes to communicate on your network or will block things from speaking with your Linux system. 
 - By adding `--list-all` you will be able to see all the different services that are currently on your Firewall. It is helpful when making sure that you have correctly added a service to your firewall.
-- By adding `--add-service=<service>` you can add any service to your firewall, like DHCP. You can also add `--permanent` to ensure that the service you added persists through restarts of your system.
+- By adding `--add-service=<service>` you can add any service to your firewall, like DHCP. 
 - By adding `--reload` you allow any previously added services to be registered by the firewall.
+- By adding `--permanent` you will ensure that the service you added persists through system restarts. 
 
 `cat /var/lib/dhcpd/dhcpd.leases`
 - `cat` just prints text from files directly to your command line. 
