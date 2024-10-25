@@ -13,7 +13,14 @@ This command is the Linux version of `ipconfig`. It shows all the networking dat
 
 `nmtui`
 
-nmtui is a command used to interface with your network settings over a gui. It stands for `Network Manager Text user interface`.
+`nmtui` is a command used to interface with your network settings over a gui. It stands for `Network Manager Text user interface`.
+
+
+The network manager is crude but pretty simple to understand. Immediately after running `nmtui` you will be greeted with a GUI. The menu will have 3 options. The first will let you edit a network connection. selecting this menu will show all available connections. Select the one you want to change and edit that connection. This is where the most work will go, setting the systems IP address, DNS server, default gateway, and domain that the system is communicating with. (this isn't a domain join) Important to note that there is a required subnet mask for the IP and it is written in as a CIDR (or a /xx) at the end of the IP. For what we are doing we also need to make sure that we check of `auto connect` and `available to all users` if its not already.
+
+The second tab is for toggling connections on and off. This can be used to reset your network connection if `sudo systemctl restart NetworkManager.service` doesn't work.
+
+The third tab lets you set the systems name.
 
 `systemctl`
 
