@@ -42,7 +42,7 @@ you can check the status of the Daemon by running
 
 Once we have confirmed that the Daemon is running we can add it to our firewall with 
 
-`firewall-cmd --add-service httpd --permanent
+`firewall-cmd --add-service http --permanent`
 
 (check [Lab 4](https://github.com/LeoB1um/SYS-255/wiki/Lab-4#commands) for a bit more information on `firewall-cmd`)
 
