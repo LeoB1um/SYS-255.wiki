@@ -40,7 +40,7 @@ This command allows you to create/change a password for an account(given you hav
 
 `usermod`
 
-Allows the modification of a users permissions. If your on Rocky, you can make a user a root user by using the command `usermod -aG wheel <username>`.
+Allows the modification of a users permissions. If your on Rocky, you can make a user a root user by using the command **usermod -aG wheel <username>**.
 
 `pwd`
 
