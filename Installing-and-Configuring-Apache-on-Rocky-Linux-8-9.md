@@ -48,7 +48,7 @@ Once we have confirmed that the Daemon is running we can add it to our firewall 
 
 You can use `firewall-cmd --list-all` to check that you added httpd to your firewall. 
 
-You may have to restart the firewall: `systemctl restart firewall-cmd`. 
+You may have to restart the firewall: `systemctl restart firewall-cmd` or `firewall-cmd --reload`. 
 
 Finally to get Apache to reach the rest of your network, we need to add the ports it is going to use to communicate information. 
 
